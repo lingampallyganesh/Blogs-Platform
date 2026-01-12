@@ -1,0 +1,12 @@
+{
+  "name": "blog-platform",
+  "private": true,
+  "scripts": {
+    "backend": "cd backend && venv\\Scripts\\activate && python run.py",
+    "frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
