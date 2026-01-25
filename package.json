@@ -1,0 +1,16 @@
+{
+  "name": "blogs-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "backend": "cd backend && venv\\Scripts\\python.exe run.py",
+    "frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "react-icons": "^5.5.0"
+  }
+}

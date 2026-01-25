@@ -1,0 +1,26 @@
+from flask import Flask
+from flask_cors import CORS
+from .config import Config
+from .extensions import db, jwt
+
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
+
+    # Initialize extensions
+    CORS(app)
+    db.init_app(app)
+    jwt.init_app(app)
+
+    # Import and register blueprints
+    from .routes.blog import blog_bp
+    from .routes.auth import auth_bp
+    
+    app.register_blueprint(blog_bp, url_prefix='/api/posts')
+    app.register_blueprint(auth_bp, url_prefix='/api/auth')
+
+    # Create database tables
+    with app.app_context():
+        db.create_all()
+        
+    return app
